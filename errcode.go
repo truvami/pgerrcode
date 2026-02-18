@@ -971,6 +971,8 @@ func Name(code string) string {
 		return "InFailedSQLTransaction"
 	case "25P03":
 		return "IdleInTransactionSessionTimeout"
+	case "25P04":
+		return "TransactionTimeout"
 	case "26000":
 		return "InvalidSQLStatementName"
 	case "27000":
@@ -1177,8 +1179,6 @@ func Name(code string) string {
 		return "UndefinedFile"
 	case "58P02":
 		return "DuplicateFile"
-	case "72000":
-		return "SnapshotTooOld"
 	case "F0000":
 		return "ConfigFileError"
 	case "F0001":
