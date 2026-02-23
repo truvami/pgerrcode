@@ -1,7 +1,7 @@
 // Package pgerrcode contains constants for PostgreSQL error codes.
 package pgerrcode
 
-// Source: https://www.postgresql.org/docs/17/errcodes-appendix.html
+// Source: https://www.postgresql.org/docs/18/errcodes-appendix.html
 // See gen.rb for script that can convert the error code table to Go code.
 
 const (
@@ -58,6 +58,9 @@ const (
 	// Class 0Z — Diagnostics Exception
 	DiagnosticsException                           = "0Z000"
 	StackedDiagnosticsAccessedWithoutActiveHandler = "0Z002"
+
+	// Class 10 — XQuery Error
+	InvalidArgumentForXquery = "10608"
 
 	// Class 20 — Case Not Found
 	CaseNotFound = "20000"
@@ -300,10 +303,11 @@ const (
 	IdleSessionTimeout   = "57P05"
 
 	// Class 58 — System Error (errors external to PostgreSQL itself)
-	SystemError   = "58000"
-	IOError       = "58030"
-	UndefinedFile = "58P01"
-	DuplicateFile = "58P02"
+	SystemError     = "58000"
+	IOError         = "58030"
+	UndefinedFile   = "58P01"
+	DuplicateFile   = "58P02"
+	FileNameTooLong = "58P03"
 
 	// Class F0 — Configuration File Error
 	ConfigFileError = "F0000"
@@ -454,6 +458,15 @@ func IsInvalidRoleSpecification(code string) bool {
 func IsDiagnosticsException(code string) bool {
 	switch code {
 	case DiagnosticsException, StackedDiagnosticsAccessedWithoutActiveHandler:
+		return true
+	}
+	return false
+}
+
+// IsXQueryError asserts the error code class is Class 10 — XQuery Error
+func IsXQueryError(code string) bool {
+	switch code {
+	case InvalidArgumentForXquery:
 		return true
 	}
 	return false
@@ -687,7 +700,7 @@ func IsOperatorIntervention(code string) bool {
 // IsSystemError asserts the error code class is Class 58 — System Error (errors external to PostgreSQL itself)
 func IsSystemError(code string) bool {
 	switch code {
-	case SystemError, IOError, UndefinedFile, DuplicateFile:
+	case SystemError, IOError, UndefinedFile, DuplicateFile, FileNameTooLong:
 		return true
 	}
 	return false
@@ -791,6 +804,8 @@ func Name(code string) string {
 		return "DiagnosticsException"
 	case "0Z002":
 		return "StackedDiagnosticsAccessedWithoutActiveHandler"
+	case "10608":
+		return "InvalidArgumentForXquery"
 	case "20000":
 		return "CaseNotFound"
 	case "21000":
@@ -1179,6 +1194,8 @@ func Name(code string) string {
 		return "UndefinedFile"
 	case "58P02":
 		return "DuplicateFile"
+	case "58P03":
+		return "FileNameTooLong"
 	case "F0000":
 		return "ConfigFileError"
 	case "F0001":
